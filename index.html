@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Webvent HuB | Digital Excellence in Accra</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed-dim": "#bec6e0",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "inverse-primary": "#bec6e0",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#565e74",
+                        "secondary-container": "#39b8fd",
+                        "surface-container-high": "#e6e8ea",
+                        "on-background": "#191c1e",
+                        "tertiary-container": "#0b1c30",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f7f9fb",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "primary": "#000000",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface": "#191c1e",
+                        "on-secondary-container": "#004666",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#76777d",
+                        "secondary-fixed": "#c9e6ff",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-container": "#75859d",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-surface-variant": "#45464d",
+                        "primary-container": "#131b2e",
+                        "secondary-fixed-dim": "#89ceff",
+                        "surface": "#f7f9fb",
+                        "secondary": "#006591",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#7c839b",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "8px",
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "container-max": "1280px",
+                        "stack-md": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "stack-xl": "80px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Montserrat"],
+                        "label-sm": ["Inter"],
+                        "headline-xl": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .star-filled {
+            font-variation-settings: 'FILL' 1;
+            color: #39b8fd;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 101, 145, 0.05) 0%, transparent 70%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(224, 227, 229, 0.5);
+        }
+        .accuracy-line {
+            height: 1px;
+            background: linear-gradient(90deg, #006591 0%, transparent 100%);
+        }
+        .review-card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #006591;
+            box-shadow: 0 0 0 3px rgba(0, 101, 145, 0.1);
+        }
+        .form-input {
+            border: 1px solid #c6c6cd;
+            padding: 12px 16px;
+            border-radius: 0.25rem;
+            font-family: "Inter";
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        /* Professional Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .animate-scale {
+            animation: scaleUp 0.8s ease-out forwards;
+        }
+
+        /* Stagger animation delays */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+
+        /* Service cards hover effect */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(198, 198, 205, 0.6);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: #006591;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-icon {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Review card animations */
+        .review-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Button transitions */
+        button, .btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover, .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active, .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Scroll reveal sections */
+        .scroll-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-section.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation link highlighting */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #006591, #39b8fd);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Mobile menu styling */
+        #mobile-menu {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+        }
+
+        #mobile-menu.active {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(224, 227, 229, 0.3);
+        }
+
+        .mobile-nav-link:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+
+<!-- Header -->
+<header class="bg-surface/90 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-all duration-300 h-20 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop">
+    <a href="#home" class="flex items-center gap-2 no-underline flex-shrink-0">
+        <div class="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-secondary to-secondary-container rounded-lg">
+            <span class="material-symbols-outlined text-on-primary text-2xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+        </div>
+        <div class="font-headline-md text-headline-md font-bold text-primary hidden sm:block">Webvent<span class="text-secondary">HuB</span></div>
+    </a>
+    <nav class="hidden md:flex items-center gap-stack-lg">
+        <a class="nav-link font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#services">Services</a>
+        <a class="nav-link font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#about">About</a>
+        <a class="nav-link font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#reviews">Reviews</a>
+        <a class="bg-primary text-on-primary px-6 py-3 rounded-DEFAULT font-label-md text-label-md hover:bg-secondary transition-colors duration-300 uppercase tracking-widest" href="#contact">Contact Us</a>
+    </nav>
+    <button class="md:hidden p-2 text-on-surface" id="mobile-menu-btn" aria-label="Toggle menu">
+        <span class="material-symbols-outlined">menu</span>
+    </button>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="md:hidden bg-surface-container-lowest border-b border-outline-variant px-margin-mobile py-stack-md sticky top-20 z-40">
+    <a href="#services" class="mobile-nav-link font-label-md text-label-md text-on-surface hover:text-secondary transition-colors">Services</a>
+    <a href="#about" class="mobile-nav-link font-label-md text-label-md text-on-surface hover:text-secondary transition-colors">About</a>
+    <a href="#reviews" class="mobile-nav-link font-label-md text-label-md text-on-surface hover:text-secondary transition-colors">Reviews</a>
+    <a href="#contact" class="mobile-nav-link font-label-md text-label-md bg-primary text-on-primary px-4 py-2 rounded-DEFAULT hover:bg-secondary transition-colors uppercase tracking-widest font-bold text-center block mt-stack-md">Contact Us</a>
+</div>
+
+<main>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center overflow-hidden py-stack-lg md:py-stack-xl px-margin-mobile md:px-margin-desktop hero-gradient" id="home">
+        <div class="max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-stack-md md:gap-stack-xl items-center relative z-10">
+            <div class="space-y-stack-sm md:space-y-stack-md">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm animate-fade-up">
+                    <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                    ACCRA'S PREMIER DIGITAL AGENCY
+                </div>
+                <h1 class="font-headline-lg md:font-headline-xl text-headline-lg md:text-headline-xl text-primary leading-none animate-fade-up stagger-1">
+                    Digital Excellence. <br/>
+                    <span class="text-secondary">Superb Accuracy.</span>
+                </h1>
+                <p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-lg animate-fade-up stagger-2">
+                    We transform complex visions into surgical digital realities. Based in the heart of Accra, Ghana, we bridge the gap between creative innovation and grounded technical execution.
+                </p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-stack-sm md:gap-stack-md pt-stack-sm animate-fade-up stagger-3">
+                    <a class="px-6 md:px-8 py-3 md:py-4 bg-primary text-on-primary font-label-md text-label-md rounded-DEFAULT hover:bg-secondary transition-colors duration-300 shadow-xl text-center" href="#contact">START YOUR PROJECT</a>
+                    <a class="px-6 md:px-8 py-3 md:py-4 border-2 border-secondary text-secondary font-label-md text-label-md rounded-DEFAULT flex items-center justify-center gap-2 hover:bg-secondary/5 transition-colors" href="tel:+233270447304">
+                        <span class="material-symbols-outlined">call</span>
+                        +233 27 044 7304
+                    </a>
+                </div>
+            </div>
+            <div class="relative hidden md:block animate-slide-right">
+                <div class="absolute -top-12 -right-12 w-64 h-64 bg-secondary-fixed-dim/20 rounded-full blur-3xl"></div>
+                <div class="relative glass-card p-6 rounded-xl border border-outline-variant/30 shadow-2xl">
+                    <img alt="Digital Interface Preview" class="rounded-lg w-full h-[500px] object-cover" data-alt="Modern digital interface with dual monitors in a creative studio" src="https://lh3.googleusercontent.com/aida/AP1WRLsqNyWK-ZvEpmc33ypvAxQ_HPyHTLT59t0fJ4e0LWcrfsL0XG30gauojeYE8S37fL5nle_EHBFGIxaQXgYQMkXug-73uQ0u2Mf4A0VBZm_0Mg5OPPBUfjz1mN3EzItUhDfrSFFuvwNm28U8deAxql0rzp0hZ3mZX5k3wOlz_nBKqICmQbUIVmr3jQe7TsjhcqJ7IdCbD-W7MUJdTYKzS4RvAXBJUZwcydX5pmIkHjbf1kuQTeAJt5ikb_TZ"/>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-stack-lg md:py-stack-xl px-margin-mobile md:px-margin-desktop bg-surface-container-lowest scroll-section" id="services">
+        <div class="max-w-container-max mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-stack-lg gap-stack-md">
+                <div class="max-w-2xl">
+                    <span class="font-label-sm md:font-label-md text-label-sm md:text-label-md text-secondary tracking-widest uppercase mb-base block">Our Expertise</span>
+                    <h2 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-primary">Surgical Precision in Every Pixel</h2>
+                    <div class="accuracy-line mt-stack-sm w-32"></div>
+                </div>
+                <p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant max-w-sm">
+                    High-end digital solutions tailored for firms that demand nothing less than perfection.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md md:gap-gutter">
+                <!-- Web Design -->
+                <div class="group p-stack-md md:p-stack-lg bg-white border border-outline-variant hover:border-secondary transition-all duration-500 rounded-lg relative overflow-hidden service-card animate-fade-up stagger-1">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-500"></div>
+                    <span class="material-symbols-outlined text-3xl md:text-4xl text-secondary mb-stack-md service-icon" style="font-variation-settings: 'FILL' 1;">language</span>
+                    <h3 class="font-headline-sm text-headline-sm mb-stack-sm">Web Design</h3>
+                    <p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant mb-stack-lg">Responsive, high-performance web architectures designed to convert visitors into loyal clients through flawless UX.</p>
+                    <ul class="space-y-2 mb-stack-lg">
+                        <li class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> CUSTOM UI/UX</li>
+                        <li class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> PERFORMANCE TUNING</li>
+                    </ul>
+                    <div class="h-1 bg-secondary w-0 group-hover:w-full transition-all duration-500"></div>
+                </div>
+
+                <!-- Branding -->
+                <div class="group p-stack-md md:p-stack-lg bg-white border border-outline-variant hover:border-secondary transition-all duration-500 rounded-lg relative overflow-hidden service-card animate-fade-up stagger-2">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-500"></div>
+                    <span class="material-symbols-outlined text-3xl md:text-4xl text-secondary mb-stack-md service-icon" style="font-variation-settings: 'FILL' 1;">branding_watermark</span>
+                    <h3 class="font-headline-sm text-headline-sm mb-stack-sm">Branding</h3>
+                    <p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant mb-stack-lg">Identity systems that command respect. We build brands that are not just seen, but felt and remembered.</p>
+                    <ul class="space-y-2 mb-stack-lg">
+                        <li class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> LOGO SYSTEMS</li>
+                        <li class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> VISUAL GUIDELINES</li>
+                    </ul>
+                    <div class="h-1 bg-secondary w-0 group-hover:w-full transition-all duration-500"></div>
+                </div>
+
+                <!-- Advertising -->
+                <div class="group p-stack-md md:p-stack-lg bg-white border border-outline-variant hover:border-secondary transition-all duration-500 rounded-lg relative overflow-hidden service-card animate-fade-up stagger-3">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-500"></div>
+                    <span class="material-symbols-outlined text-3xl md:text-4xl text-secondary mb-stack-md service-icon" style="font-variation-settings: 'FILL' 1;">campaign</span>
+                    <h3 class="font-headline-sm text-headline-sm mb-stack-sm">Advertising</h3>
+                    <p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant mb-stack-lg">Data-driven marketing campaigns that cut through the noise of Accra's digital landscape with high-impact precision.</p>
+                    <ul class="space-y-2 mb-stack-lg">
+                        <li class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> SOCIAL STRATEGY</li>
+                        <li class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> AD OPTIMIZATION</li>
+                    </ul>
+                    <div class="h-1 bg-secondary w-0 group-hover:w-full transition-all duration-500"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-stack-lg md:py-stack-xl px-margin-mobile md:px-margin-desktop overflow-hidden scroll-section" id="about">
+        <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-stack-md md:gap-stack-xl items-center">
+            <div class="md:col-span-7 relative order-2 md:order-1">
+                <img alt="Our Accra Headquarters" class="rounded-xl w-full aspect-video object-cover shadow-2xl" data-alt="Modern workspace in Accra, Ghana" src="https://lh3.googleusercontent.com/aida/AP1WRLvU9pu-5WKcjm9xcuRndRX5Dfl_0VvzbthlITRz8L3BSOsMVxPw6n8RZL8Erc0nCOmZ0o6HyjHRkIY49UShmrJUetRxoHnP5Hre_AnC5EJD2NG40DwIkOE9ZuRCauMQRi_8UMpXLuCF5E7ERlMJae7VPy4w7ExRMLQRCjMG4eHaOppbAtBOgvZtpiKCLebSC9VI95v9Zy3An1V7Z6QiwSE4Eje_iPI7exIl3tr_cy80btygvuaT_6KVuzo"/>
+            </div>
+            <div class="md:col-span-5 space-y-stack-sm md:space-y-stack-md order-1 md:order-2">
+                <h2 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-primary">In Accra, For the World.</h2>
+                <p class="font-body-sm md:font-body-lg text-body-sm md:text-body-lg text-on-surface">
+                    Based in Accra, Ghana, Webvent HuB is more than just a digital agency. We are a dedicated partner committed to the 24-hour service cycle.
+                </p>
+                <div class="space-y-stack-sm border-l-2 border-secondary pl-stack-md">
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-secondary">schedule</span>
+                        <div>
+                            <h4 class="font-label-md text-label-md text-primary uppercase">24/7 COMMITMENT</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant">We operate around the clock to ensure your projects never miss a beat.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-secondary">verified</span>
+                        <div>
+                            <h4 class="font-label-md text-label-md text-primary uppercase">SURGICAL PRECISION</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Meticulous attention to detail with 99% client retention and zero compromises.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-secondary">location_on</span>
+                        <div>
+                            <h4 class="font-label-md text-label-md text-primary uppercase">GLOBALLY SERVED</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Serving clients worldwide with Ghana expertise and international standards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-stack-lg md:py-stack-xl px-margin-mobile md:px-margin-desktop bg-surface-container-low scroll-section">
+        <div class="max-w-container-max mx-auto">
+            <div class="text-center mb-stack-lg">
+                <h2 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-primary mb-stack-md">Why Partner With Webvent HuB</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-sm md:gap-stack-md">
+                <div class="p-stack-md md:p-stack-lg bg-surface-container-lowest rounded-lg border border-outline-variant hover:border-secondary transition-colors duration-300 animate-fade-up stagger-1">
+                    <div class="flex items-center justify-center w-12 h-12 bg-secondary/10 rounded-lg mb-stack-md">
+                        <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-primary mb-stack-sm">24/7 Availability</h3>
+                    <p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant">
+                        We're committed to being there whenever you need us, across all time zones.
+                    </p>
+                </div>
+
+                <div class="p-stack-md md:p-stack-lg bg-surface-container-lowest rounded-lg border border-outline-variant hover:border-secondary transition-colors duration-300 animate-fade-up stagger-2">
+                    <div class="flex items-center justify-center w-12 h-12 bg-secondary/10 rounded-lg mb-stack-md">
+                        <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-primary mb-stack-sm">Surgical Precision</h3>
+                    <p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant">
+                        Meticulous attention to detail in every project with 99% client retention.
+                    </p>
+                </div>
+
+                <div class="p-stack-md md:p-stack-lg bg-surface-container-lowest rounded-lg border border-outline-variant hover:border-secondary transition-colors duration-300 animate-fade-up stagger-3">
+                    <div class="flex items-center justify-center w-12 h-12 bg-secondary/10 rounded-lg mb-stack-md">
+                        <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-primary mb-stack-sm">Strategic Thinking</h3>
+                    <p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant">
+                        Data-driven strategies that transform your vision into measurable results.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-stack-lg md:py-stack-xl px-margin-mobile md:px-margin-desktop bg-primary text-on-primary scroll-section" id="reviews">
+        <div class="max-w-container-max mx-auto text-center mb-stack-lg">
+            <h2 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg mb-stack-sm">Trusted by Industry Leaders</h2>
+            <div class="w-24 h-1 bg-secondary mx-auto"></div>
+        </div>
+        <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-stack-md md:gap-stack-lg">
+            <div class="p-stack-md md:p-stack-xl bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 review-card animate-fade-up stagger-1">
+                <div class="flex gap-1 mb-stack-md">
+                    <span class="material-symbols-outlined star-filled text-xs md:text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                </div>
+                <p class="font-headline-sm text-headline-sm italic mb-stack-lg">
+                    "Their time, accuracy and service management is so superb. Indeed, they make your dream a reality."
+                </p>
+                <div class="flex items-center gap-2 md:gap-4">
+                    <div class="w-10 md:w-12 h-10 md:h-12 rounded-full bg-secondary-fixed flex-shrink-0"></div>
+                    <div class="text-left">
+                        <p class="font-label-sm md:font-label-md text-label-sm md:text-label-md font-bold">Isaac Dzimado</p>
+                        <p class="font-label-xs md:font-label-sm text-label-xs md:text-label-sm opacity-70">Managing Director</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-stack-xl bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 review-card animate-fade-up stagger-2">
+                <div class="flex gap-1 mb-stack-md">
+                    <span class="material-symbols-outlined star-filled text-xs md:text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                </div>
+                <p class="font-headline-sm text-headline-sm italic mb-stack-lg">
+                    "The best digital agency of the century. Quality branding and advertising that transforms."
+                </p>
+                <div class="flex items-center gap-2 md:gap-4">
+                    <div class="w-10 md:w-12 h-10 md:h-12 rounded-full bg-secondary-fixed flex-shrink-0"></div>
+                    <div class="text-left">
+                        <p class="font-label-sm md:font-label-md text-label-sm md:text-label-md font-bold">Fiagbedu Emmanuel</p>
+                        <p class="font-label-xs md:font-label-sm text-label-xs md:text-label-sm opacity-70">Brand Strategist</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-stack-md md:p-stack-xl bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 review-card animate-fade-up stagger-3">
+                <div class="flex gap-1 mb-stack-md">
+                    <span class="material-symbols-outlined star-filled text-xs md:text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                    <span class="material-symbols-outlined star-filled text-sm">star</span>
+                </div>
+                <p class="font-headline-sm text-headline-sm italic mb-stack-lg">
+                    "They make your dream a reality with attention to detail that is simply unmatched. Truly elite."
+                </p>
+                <div class="flex items-center gap-2 md:gap-4">
+                    <div class="w-10 md:w-12 h-10 md:h-12 rounded-full bg-secondary-fixed flex-shrink-0"></div>
+                    <div class="text-left">
+                        <p class="font-label-sm md:font-label-md text-label-sm md:text-label-md font-bold">CEO, Digital Ventures</p>
+                        <p class="font-label-xs md:font-label-sm text-label-xs md:text-label-sm opacity-70">Client since 2021</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-stack-lg md:py-stack-xl px-margin-mobile md:px-margin-desktop bg-surface-container-lowest scroll-section" id="contact">
+        <div class="max-w-container-max mx-auto">
+            <div class="text-center mb-stack-lg md:mb-stack-xl">
+                <h2 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg text-primary mb-stack-md">Let's Transform Your Vision</h2>
+                <p class="font-body-sm md:font-body-lg text-body-sm md:text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Ready to elevate your digital presence? Get in touch with us today and let's discuss your project.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg md:gap-stack-xl">
+                <!-- Contact Information -->
+                <div class="md:col-span-1 space-y-stack-lg">
+                    <div class="space-y-stack-md animate-fade-up stagger-1">
+                        <div class="flex items-start gap-stack-md">
+                            <div class="flex-shrink-0">
+                                <span class="material-symbols-outlined text-secondary text-2xl">phone</span>
+                            </div>
+                            <div>
+                                <h3 class="font-label-md text-label-md text-primary uppercase mb-stack-sm">Phone</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">+233 27 044 7304</p>
+                                <p class="font-label-sm text-label-sm text-on-surface-variant">Available 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-stack-md animate-fade-up stagger-2">
+                        <div class="flex items-start gap-stack-md">
+                            <div class="flex-shrink-0">
+                                <span class="material-symbols-outlined text-secondary text-2xl">mail</span>
+                            </div>
+                            <div>
+                                <h3 class="font-label-md text-label-md text-primary uppercase mb-stack-sm">Email</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">hello@webventhub.com</p>
+                                <p class="font-label-sm text-label-sm text-on-surface-variant">We respond within 2 hours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-stack-md animate-fade-up stagger-3">
+                        <div class="flex items-start gap-stack-md">
+                            <div class="flex-shrink-0">
+                                <span class="material-symbols-outlined text-secondary text-2xl">location_on</span>
+                            </div>
+                            <div>
+                                <h3 class="font-label-md text-label-md text-primary uppercase mb-stack-sm">Office</h3>
+                                <p class="font-body-md text-body-md text-on-surface-variant">Accra, Ghana</p>
+                                <p class="font-label-sm text-label-sm text-on-surface-variant">Serving clients globally</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form class="md:col-span-2 space-y-stack-sm md:space-y-stack-md animate-fade-up stagger-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-sm md:gap-stack-md">
+                        <input type="text" placeholder="Your Name" class="form-input bg-surface-container-lowest rounded-lg text-sm" required>
+                        <input type="email" placeholder="Your Email" class="form-input bg-surface-container-lowest rounded-lg text-sm" required>
+                    </div>
+
+                    <input type="text" placeholder="Company Name" class="form-input w-full bg-surface-container-lowest rounded-lg text-sm">
+
+                    <select class="form-input w-full bg-surface-container-lowest rounded-lg text-sm" required>
+                        <option value="">Select a Service</option>
+                        <option value="web-design">Web Design</option>
+                        <option value="branding">Branding</option>
+                        <option value="advertising">Advertising</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <textarea placeholder="Tell us about your project..." rows="4" md:rows-5 class="form-input w-full bg-surface-container-lowest rounded-lg text-sm" required></textarea>
+
+                    <label class="flex items-start gap-2 text-body-sm md:text-body-md cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 rounded-lg border border-outline-variant flex-shrink-0 mt-1" required>
+                        <span>I agree to the privacy policy and terms of service</span>
+                    </label>
+
+                    <button type="submit" class="w-full bg-primary text-on-primary px-stack-lg py-stack-md font-label-md text-label-md rounded-DEFAULT hover:bg-secondary transition-colors duration-300 uppercase tracking-widest font-bold">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-stack-lg md:py-stack-xl px-margin-mobile md:px-margin-desktop bg-primary text-on-primary text-center scroll-section">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="font-headline-md md:font-headline-lg text-headline-md md:text-headline-lg mb-stack-md">Ready to Elevate Your Digital Presence?</h2>
+            <p class="font-body-sm md:font-body-lg text-body-sm md:text-body-lg opacity-90 mb-stack-lg">
+                Join the ranks of high-value businesses that have transformed with Webvent HuB. Your success is our mission.
+            </p>
+            <a href="#contact" class="inline-block px-6 md:px-12 py-3 md:py-6 bg-secondary text-primary font-label-sm md:font-label-md text-label-sm md:text-label-md rounded-DEFAULT hover:bg-secondary-container transition-colors duration-300 shadow-xl tracking-widest uppercase font-bold">
+                Start Your Project Today
+            </a>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-stack-md w-full px-margin-mobile md:px-margin-desktop py-stack-xl max-w-container-max mx-auto">
+        <div class="md:col-span-1">
+            <div class="font-headline-sm text-headline-sm font-bold text-primary mb-stack-sm">Webvent HuB</div>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">
+                Accra's premier digital agency for high-definition branding and web design.
+            </p>
+        </div>
+        <div class="space-y-4">
+            <h4 class="font-label-md text-label-md text-primary font-bold uppercase">Quick Links</h4>
+            <div class="flex flex-col gap-2">
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#services">Services</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#about">About</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#reviews">Reviews</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#contact">Contact</a>
+            </div>
+        </div>
+        <div class="space-y-4">
+            <h4 class="font-label-md text-label-md text-primary font-bold uppercase">Legal</h4>
+            <div class="flex flex-col gap-2">
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="space-y-4">
+            <h4 class="font-label-md text-label-md text-primary font-bold uppercase">Connect</h4>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+                Accra, Ghana<br/>
+                +233 27 044 7304
+            </p>
+        </div>
+    </div>
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md border-t border-outline-variant/30 text-center">
+        <p class="font-label-sm text-label-sm text-on-surface-variant">
+            © 2024 Webvent HuB Accra, Ghana. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+<script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+            }
+        });
+    }, observerOptions);
+
+    // Observe all sections with scroll-section class
+    document.querySelectorAll('.scroll-section').forEach(section => {
+        observer.observe(section);
+    });
+
+    // Header scroll effect
+    const header = document.querySelector('header');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll <= 0) {
+            header.style.boxShadow = 'none';
+        } else {
+            header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+        }
+        lastScroll = currentScroll;
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        // Close menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+    }
+
+    // Update active nav link on scroll
+    window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').slice(1) === current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Form submission handler
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            
+            submitButton.textContent = '✓ Message Sent!';
+            submitButton.classList.add('bg-secondary');
+            submitButton.classList.remove('bg-primary');
+            submitButton.disabled = true;
+            
+            setTimeout(() => {
+                this.reset();
+                submitButton.textContent = originalText;
+                submitButton.classList.remove('bg-secondary');
+                submitButton.classList.add('bg-primary');
+                submitButton.disabled = false;
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
